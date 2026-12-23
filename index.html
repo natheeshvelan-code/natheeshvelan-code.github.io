@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S. Natheeshvelan | ECE student portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fa;--ink:#10243e;--soft:#4a5d78;--line:#c9d4e3;--sun:#e89b00;--panel:#1f4e8c}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0d1a2d;--ink:#e8eef8;--soft:#a8b8d0;--line:#2a3d5a;--sun:#ffb822;--panel:#4d86cf}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 Sora,system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:40px 20px}
+h1{font-size:clamp(2rem,8vw,3.4rem);line-height:1.1;margin-bottom:12px}
+h2{font-size:1.3rem;margin:48px 0 12px;padding-top:20px;border-top:2px solid var(--line)}
+h3{font-size:1rem;margin-top:20px}
+p,li{color:var(--soft)}
+ul{padding-left:20px}
+a{color:var(--ink);text-decoration-color:var(--sun);text-decoration-thickness:2px}
+svg{width:100%;max-width:420px;display:block;margin:24px auto 0}
+input{width:100%;accent-color:var(--sun)}
+label{font-size:.85rem;color:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+<h1>S. Natheeshvelan</h1>
+<p>First-year B.E. Electronics &amp; Communication Engineering student at KPR Institute of Engineering and Technology, Coimbatore.</p>
+<p><a href="mailto:26ec189@kpriet.ac.in">26ec189@kpriet.ac.in</a><br><a href="https://github.com/natheeshvelan-code">github.com/natheeshvelan-code</a></p>
+
+<svg viewBox="0 0 320 170" role="img" aria-label="A solar panel turning to face the sun">
+<circle id="sun" cx="160" cy="25" r="16" fill="var(--sun)"/>
+<path d="M160 120V160M130 160H190" stroke="var(--ink)" stroke-width="5"/>
+<g id="panel"><rect x="100" y="114" width="120" height="12" rx="2" fill="var(--panel)"/></g>
+</svg>
+<label for="pos">Move the sun to see the idea behind my solar tracker</label>
+<input id="pos" type="range" min="-60" max="60" value="0">
+
+<h2>About</h2>
+<p>I’m interested in embedded systems, renewable energy and intelligent electronics. I build academic prototypes, join hardware innovation activities and keep learning by experimenting and solving problems with others.</p>
+
+<h2>Projects</h2>
+<h3>Smart Solar Tracking System</h3>
+<p>An Arduino-based system that adjusts a solar panel’s orientation as light changes, to capture more sunlight. Built at the FUSION 2026 24-hour Hardware Hackathon under the theme Renewable Energy and Power.</p>
+<h3>Water Level Indicator</h3>
+<p>A low-cost prototype that shows water levels with visual and audible signals. Presented at the KPRIET Project Expo.</p>
+
+<h2>Achievements</h2>
+<ul>
+<li>Winner, FUSION 2026 24-hour Hardware Hackathon (Renewable Energy and Power)</li>
+<li>IDEA PITCH, ECE Department with ISTE Coimbatore</li>
+</ul>
+
+<h2>Skills</h2>
+<ul>
+<li>Electronics: basic circuit analysis, sensors and actuators, electronic components</li>
+<li>Embedded: Arduino and microcontroller basics, breadboard prototyping</li>
+<li>Engineering: circuit debugging, problem-solving, rapid prototyping</li>
+</ul>
+
+<h2>Certifications and learning</h2>
+<ul>
+<li>MathWorks MATLAB Onramp</li>
+<li>Google for Education: Gemini Certified Student (K12)</li>
+<li>EC-Council AI|E Workshop webinar</li>
+<li>American Heart Association Hands-Only CPR participation</li>
+</ul>
+
+<h2>Education</h2>
+<ul>
+<li>B.E. ECE, KPRIET (first year)</li>
+<li>Class XII, KVMHSS School: 568/600 (94.67%)</li>
+<li>SSLC, KVMHSS School: 481/500 (96.20%)</li>
+</ul>
+
+<h2>Interests and languages</h2>
+<p>Solar energy, embedded hardware, IoT, robotics, industrial automation, smart sensors and control systems. I speak Tamil and English.</p>
+</main>
+<script>
+const s=document.getElementById('sun'),p=document.getElementById('panel');
+document.getElementById('pos').oninput=e=>{
+const a=+e.target.value,r=a*Math.PI/180;
+s.setAttribute('cx',160+95*Math.sin(r));
+s.setAttribute('cy',120-95*Math.cos(r));
+p.setAttribute('transform',`rotate(${a} 160 120)`);
+};
+</script>
+</body>
+</html>
